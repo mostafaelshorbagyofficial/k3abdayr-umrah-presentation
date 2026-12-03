@@ -1,6 +1,6 @@
 /**
  * K3AB DAYR — UMRAH SPECIAL (SEASON 3) | PRESENTED BY PROMEDIA
- * Interactive Presentation Engine (RTL Arabic)
+ * Interactive Presentation Engine with Bilingual Support (AR / EN)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -18,13 +18,78 @@ document.addEventListener('DOMContentLoaded', () => {
   const galleryModal = document.getElementById('galleryModal');
   const videoModal = document.getElementById('videoModal');
   const modalCloseBtns = document.querySelectorAll('.modal-close-btn');
+  const langBtns = document.querySelectorAll('.lang-btn');
 
   let currentSectionIndex = -1; // -1 means ProMedia Intro Screen (00)
+  let currentLang = 'ar';
   const totalSections = sections.length;
 
   if (navCounterTotal) {
     navCounterTotal.textContent = String(totalSections).padStart(2, '0');
   }
+
+  const timelineTitles = {
+    ar: [
+      '01 الغلاف', '02 البرنامج والأوترو', '03 رحلة البرنامج', '04 الزوزات',
+      '05 الهجان', '06 لماذا هم؟', '07 موسم جديد', '08 التجربة',
+      '09 الجمهور (+13M)', '10 الأدوار اتبدلت', '11 القصة', '12 المفاجأة',
+      '13 لماذا العمرة؟', '14 لماذا السعودية؟', '15 الرحلة', '16 5 حلقات',
+      '17 حزمة المحتوى', '18 النشر', '19 الصورة الكاملة', '20 الختام'
+    ],
+    en: [
+      '01 Cover', '02 The Show & Outro', '03 Journey So Far', '04 The Zozat',
+      '05 Elhagan', '06 Why Them', '07 Why Return', '08 The Experience',
+      '09 Audience (+13M)', '10 The Twist', '11 The Story', '12 The Surprise',
+      '13 Why Umrah', '14 Why Saudi Arabia', '15 The Trip', '16 5 Episodes',
+      '17 Content Package', '18 Distribution', '19 Big Picture', '20 Closing'
+    ]
+  };
+
+  const pageTitles = {
+    ar: 'بروميديا تقدم: كعب داير | الموسم الثالث — عمرة',
+    en: 'ProMedia Presents: K3AB DAYR | Season 3 — Umrah Special'
+  };
+
+  function setLanguage(lang) {
+    currentLang = lang === 'en' ? 'en' : 'ar';
+
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
+    document.title = pageTitles[currentLang];
+
+    langBtns.forEach(btn => {
+      if (btn.getAttribute('data-lang') === currentLang) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+    });
+
+    navSteps.forEach((step, idx) => {
+      const tooltip = step.querySelector('.nav-timeline-tooltip');
+      const dot = step.querySelector('.nav-timeline-dot');
+      const label = timelineTitles[currentLang][idx] || `Slide ${idx + 1}`;
+      if (tooltip) tooltip.textContent = label;
+      if (dot) dot.setAttribute('aria-label', label);
+    });
+
+    try {
+      localStorage.setItem('k3abdayr_umrah_lang', currentLang);
+    } catch (e) {}
+
+    if (currentSectionIndex < 0) {
+      showIntroState();
+    } else {
+      updateNav(currentSectionIndex);
+    }
+  }
+
+  langBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      setLanguage(btn.getAttribute('data-lang'));
+    });
+  });
 
   function showIntroState() {
     currentSectionIndex = -1;
@@ -162,26 +227,46 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Keyboard Navigation (RTL Arabic)
+  // Keyboard Navigation (RTL & LTR aware)
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeAllModals();
       return;
     }
 
-    if (e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'PageDown' || e.key === ' ') {
+    const isRtl = document.documentElement.dir === 'rtl';
+
+    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
       e.preventDefault();
       if (currentSectionIndex < 0) {
         goToSlide(0);
       } else {
         goToSlide(Math.min(totalSections - 1, currentSectionIndex + 1));
       }
-    } else if (e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'PageUp') {
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
       e.preventDefault();
       if (currentSectionIndex <= 0) {
         goToIntro();
       } else {
         goToSlide(currentSectionIndex - 1);
+      }
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (isRtl) {
+        if (currentSectionIndex <= 0) goToIntro();
+        else goToSlide(currentSectionIndex - 1);
+      } else {
+        if (currentSectionIndex < 0) goToSlide(0);
+        else goToSlide(Math.min(totalSections - 1, currentSectionIndex + 1));
+      }
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (isRtl) {
+        if (currentSectionIndex < 0) goToSlide(0);
+        else goToSlide(Math.min(totalSections - 1, currentSectionIndex + 1));
+      } else {
+        if (currentSectionIndex <= 0) goToIntro();
+        else goToSlide(currentSectionIndex - 1);
       }
     } else if (e.key === 'Home') {
       e.preventDefault();
@@ -247,12 +332,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Gallery Trigger Hooks
+  // Gallery Trigger Hooks (bilingual title support)
   document.querySelectorAll('[data-gallery-src]').forEach(el => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
       const imgSrc = el.getAttribute('data-gallery-src');
-      const imgTitle = el.getAttribute('data-gallery-title') || '';
+      const imgTitle =
+        currentLang === 'en'
+          ? (el.getAttribute('data-gallery-title-en') || el.getAttribute('data-gallery-title') || '')
+          : (el.getAttribute('data-gallery-title') || '');
 
       const modalImg = document.getElementById('galleryModalImg');
       const modalTitle = document.getElementById('galleryModalTitle');
@@ -313,6 +401,15 @@ document.addEventListener('DOMContentLoaded', () => {
     outroVideo.addEventListener('webkitendfullscreen', restorePlayerLayout);
   }
 
-  // Initialize on ProMedia Intro Screen
+  // Default to Arabic on load (or restore saved preference)
+  let initialLang = 'ar';
+  try {
+    const saved = localStorage.getItem('k3abdayr_umrah_lang');
+    if (saved === 'en' || saved === 'ar') {
+      initialLang = saved;
+    }
+  } catch (e) {}
+
+  setLanguage(initialLang);
   showIntroState();
 });
