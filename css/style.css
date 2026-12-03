@@ -3260,8 +3260,8 @@ html[dir="rtl"] .trio-feature-item::before {
 
   #slide-01 .opening-cartoon-hero-img,
   #slide-01 .opening-artwork-hero-img {
-    max-height: 185px !important;
-    max-width: min(50vw, 210px) !important;
+    max-height: 300px !important;
+    max-width: min(78vw, 320px) !important;
     width: auto !important;
     height: auto !important;
     object-fit: contain !important;
@@ -3412,11 +3412,11 @@ html[dir="rtl"] .trio-feature-item::before {
     font-size: 2.6rem !important;
   }
 
-  /* 3. Introduction Cover Image: Balanced (+12-15% increase, nicely visible & centered) */
+  /* 3. Introduction Cover Image: Prominent & nicely visible on mobile */
   #slide-01 .opening-cartoon-hero-img,
   #slide-01 .opening-artwork-hero-img {
-    max-height: 155px !important;
-    max-width: min(48vw, 175px) !important;
+    max-height: 270px !important;
+    max-width: min(76vw, 290px) !important;
     width: auto !important;
     height: auto !important;
     object-fit: contain !important;
@@ -3573,8 +3573,8 @@ html[dir="rtl"] .trio-feature-item::before {
 @media (max-width: 480px) {
   #slide-01 .opening-cartoon-hero-img,
   #slide-01 .opening-artwork-hero-img {
-    max-height: 135px !important;
-    max-width: min(46vw, 145px) !important;
+    max-height: 240px !important;
+    max-width: min(78vw, 260px) !important;
   }
 
   .pricing-amount-val {
