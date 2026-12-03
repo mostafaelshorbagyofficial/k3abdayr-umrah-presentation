@@ -34,14 +34,14 @@ document.addEventListener('DOMContentLoaded', () => {
       '05 الهجان', '06 لماذا هم؟', '07 موسم جديد', '08 التجربة',
       '09 الجمهور (+13M)', '10 الأدوار اتبدلت', '11 القصة', '12 المفاجأة',
       '13 لماذا العمرة؟', '14 لماذا السعودية؟', '15 الرحلة', '16 5 حلقات',
-      '17 حزمة المحتوى', '18 النشر', '19 الصورة الكاملة', '20 الختام'
+      '17 حزمة المحتوى', '18 النشر', '19 العرض المالي', '20 الصورة الكاملة', '21 الختام'
     ],
     en: [
       '01 Cover', '02 The Show & Outro', '03 Journey So Far', '04 The Zozat',
       '05 Elhagan', '06 Why Them', '07 Why Return', '08 The Experience',
       '09 Audience (+13M)', '10 The Twist', '11 The Story', '12 The Surprise',
       '13 Why Umrah', '14 Why Saudi Arabia', '15 The Trip', '16 5 Episodes',
-      '17 Content Package', '18 Distribution', '19 Big Picture', '20 Closing'
+      '17 Content Package', '18 Distribution', '19 Financial Terms', '20 Big Picture', '21 Closing'
     ]
   };
 
